@@ -1,81 +1,130 @@
 ﻿using LabWork6;
 using MongoDB.Driver;
 
-var client = new MongoClient("mongodb://localhost:27017");
+var client = new MongoClient("mongodb://localhost/");
 
 var db = client.GetDatabase("Library");
 var books = db.GetCollection<Book>("Books");
 
+Dictionary<string, string> genres = new()
+    {
+        { "1", "Детектив" },
+        { "2",  "Фантастика" },
+        { "3", "Ужасы" },
+        { "5", "Приключения" },
+        { "6", "Стимпанк" },
+        { "7", "Ода" },
+        { "8", "Поэма" },
+        { "9", "Прозма" },
+        { "10", "Сказка" },
+        { "11", "Романтика" },
+        { "12", "Биография" },
+    };
+
 while (true)
 {
     Console.WriteLine("Хотите добавить книгу? [по умолчанию ДА]");
-    var agree = Console.ReadLine();
+    string? agree = Console.ReadLine();
+    if (agree is null)
+        continue;
     if (agree.ToLower().Equals("нет"))
         break;
 
+
     Console.Write("Введите название книги: ");
-    var bookTitle = Console.ReadLine();
+    string? bookTitle;
+    do
+    {
+        bookTitle = Console.ReadLine();
+        if(String.IsNullOrWhiteSpace(bookTitle))
+            Console.Write("НАЗВАНИЕ не может быть пустым: ");
+
+    } while (String.IsNullOrWhiteSpace(bookTitle));
+
 
     Console.Write("Введите автора книги: ");
-    var bookAuthor = Console.ReadLine();
+    string? bookAuthor;
+    do
+    {
+        bookAuthor = Console.ReadLine();
+        if (String.IsNullOrWhiteSpace(bookTitle))
+            Console.Write("АВТОР не может быть пустым: ");
+
+    } while (String.IsNullOrWhiteSpace(bookAuthor));
+
 
     Console.Write("Введите год издаиня книги: ");
+    string? bookPublicYear;
+    short year = 0;
+    do
+    {
+        bookPublicYear = Console.ReadLine();
+        if (String.IsNullOrWhiteSpace(bookPublicYear))
+        {
+            Console.Write("ГОД не может быть пустым: ");
+            continue;
+        }
 
-    short bookPublicYear = 0;
-    try
-    {
-        bookPublicYear = (short)Convert.ToInt32(Console.ReadLine());
-    }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Неверный формат года. {ex.Message}");
-        continue;
-    }
+        if (short.TryParse(bookPublicYear, out short outYear))
+            year = outYear;
+        else
+            Console.WriteLine("Неверный формат года");
+        if(year < 0 && year > 2026)
+            Console.WriteLine("Диапазон [0 - 2026]");
+
+    } while (year <= 0);
+
 
     Console.WriteLine("Введите жанр книги: ");
-
-    Dictionary<string, string> genres = new()
-    {
-        { "1","Детектив"},
-        { "2", "Фантастика"},
-        { "3","Ужасы"},
-        { "5","Приключения"},
-        { "6","Стимпанк"},
-        { "7","Ода"},
-        { "8","Поэма"},
-        { "9","Прозма"},
-        { "10","Сказка"},
-        { "11","Романтика"},
-        { "12","Биография"},
-    };
-
     foreach (var genre in genres)
         Console.WriteLine($"[{genre.Key}] - [{genre.Value}]");
+    string? bookGenreKey;
+    do
+    {
+        bookGenreKey = Console.ReadLine();
+        if (String.IsNullOrWhiteSpace(bookGenreKey))
+            Console.Write("ЖАНР не может быть пустым: ");
 
-    var bookGenreKey = Console.ReadLine()!;
+    } while (!genres.ContainsKey(bookGenreKey));
     var bookGenre = genres[bookGenreKey];
 
-    Console.Write("Введите рейтинг книги: ");
-    var bookRating = Convert.ToInt32(Console.ReadLine());
+
+    Console.Write("Введите рейтинг книги [? / 10]: ");
+    string? bookRating;
+    sbyte rating = -1;
+    do
+    {
+        bookRating = Console.ReadLine();
+        if (String.IsNullOrWhiteSpace(bookGenreKey))
+            Console.Write("РЕЙТИНГ не может быть пустым: ");
+        if (sbyte.TryParse(bookRating, out sbyte outRaiting))
+            rating = outRaiting;
+        else
+            Console.WriteLine($"Неверный формат рейтинга");
+        if (rating < 0 && rating > 10)
+            Console.WriteLine("Диапазон [0 - 10]");
+
+    } while (rating <= 0);
+
 
     await books.InsertOneAsync(new Book
     {
         Title = bookTitle,
         Author = bookAuthor,
-        PublicYear = bookPublicYear,
+        PublicYear = year,
         Genre = bookGenre,
-        Rating = bookRating
+        Rating = rating
     });
 }
 
 var allBooks = books.Find(_ => true).ToList();
 foreach (var book in allBooks)
 {
-    Console.WriteLine($"ID: {book.Id}" +
-        $"- НАЗВАНИЕ: {book.Title}" +
-        $"- АВТОР: {book.Author}" +
-        $"- ГОД ПУБЛИКАЦИИ: {book.PublicYear}" +
-        $"- ЖАНР: {book.Genre}" +
-        $"- РЕЙТИНГ: {book.Rating}" +
+    Console.WriteLine($"ID: {book.Id}\n" +
+        $"- НАЗВАНИЕ: {book.Title}\n" +
+        $"- АВТОР: {book.Author}\n" +
+        $"- ГОД ПУБЛИКАЦИИ: {book.PublicYear}\n" +
+        $"- ЖАНР: {book.Genre}\n" +
+        $"- РЕЙТИНГ: {book.Rating}\n" +
         $"- ДОСТУПНОСТЬ: {book.IsAvailable}\n");
 }

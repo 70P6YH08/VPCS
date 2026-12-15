@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LabWork6")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a13dac2cc864a81d1d2f7e99add30158853ead9b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+463267d56c5bec2bab591b7bd0d49dd1d606ef2b")]
 [assembly: System.Reflection.AssemblyProductAttribute("LabWork6")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LabWork6")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
