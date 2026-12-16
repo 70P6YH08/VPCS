@@ -1,16 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\VPCS\\Labs\\Lab6\\LabWork6\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{F33FE539-E6AB-881A-839B-2BDFF907C839}|LabWork6\\LabWork6.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\vpcs\\labs\\lab6\\labwork6\\labwork6\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F33FE539-E6AB-881A-839B-2BDFF907C839}|LabWork6\\LabWork6.csproj|solutionrelative:labwork6\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F33FE539-E6AB-881A-839B-2BDFF907C839}|LabWork6\\LabWork6.csproj|c:\\users\\gorbu\\desktop\\all\\collage\\4year1semestr\\vpcs\\labs\\lab6\\labwork6\\labwork6\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F33FE539-E6AB-881A-839B-2BDFF907C839}|LabWork6\\LabWork6.csproj|solutionrelative:labwork6\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -18,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -51,32 +42,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Book.cs",
-              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\VPCS\\Labs\\Lab6\\LabWork6\\LabWork6\\Book.cs",
-              "RelativeDocumentMoniker": "LabWork6\\Book.cs",
-              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\VPCS\\Labs\\Lab6\\LabWork6\\LabWork6\\Book.cs",
-              "RelativeToolTip": "LabWork6\\Book.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-07T07:48:21.326Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\VPCS\\Labs\\Lab6\\LabWork6\\LabWork6\\Program.cs",
-              "RelativeDocumentMoniker": "LabWork6\\Program.cs",
-              "ToolTip": "C:\\Users\\gorbu\\Desktop\\All\\collage\\4year1semestr\\VPCS\\Labs\\Lab6\\LabWork6\\LabWork6\\Program.cs",
-              "RelativeToolTip": "LabWork6\\Program.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-07T07:47:37.561Z",
-              "EditorCaption": ""
             }
           ]
         }

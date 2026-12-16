@@ -21,22 +21,59 @@ Dictionary<string, string> genres = new()
         { "12", "Биография" },
     };
 
+Dictionary<string, (string name, Func<Task> action)> actions = new()
+{
+    { "1" , ("Просмотр библиотеки", GetBooksAsync) },
+    { "2" , ("Добавить книгу", AddBookAsync) },
+    //{ "3" , "Изменить книгу" },
+    //{ "4" , "Удалить книгу" },
+};
+
+Console.WriteLine("===== Библиотека =====");
 while (true)
+{
+    foreach (var (key, value) in actions)
+        Console.WriteLine($"[{key}] - {value.name}");
+
+    var action = Console.ReadLine();
+
+    if(action == null)
+    {
+        Console.WriteLine("Введите действие: ");
+        continue;
+    }
+
+    if (!actions.ContainsKey(action))
+    {
+        Console.WriteLine("Неизвестное действие: ");
+        continue;
+    }
+
+    await actions[action].action.Invoke();
+
+    Console.WriteLine("Нажмите Enter, чтобы выйти");
+    while (Console.ReadKey().Key != ConsoleKey.Enter) { }
+}
+
+async Task UpdateBookAsync()
+{
+
+}
+
+async Task AddBookAsync()
 {
     Console.WriteLine("Хотите добавить книгу? [по умолчанию ДА]");
     string? agree = Console.ReadLine();
-    if (agree is null)
-        continue;
-    if (agree.ToLower().Equals("нет"))
-        break;
 
+    if (agree.ToLower().Equals("нет"))
+        return;
 
     Console.Write("Введите название книги: ");
     string? bookTitle;
     do
     {
         bookTitle = Console.ReadLine();
-        if(String.IsNullOrWhiteSpace(bookTitle))
+        if (String.IsNullOrWhiteSpace(bookTitle))
             Console.Write("НАЗВАНИЕ не может быть пустым: ");
 
     } while (String.IsNullOrWhiteSpace(bookTitle));
@@ -69,7 +106,7 @@ while (true)
             year = outYear;
         else
             Console.WriteLine("Неверный формат года");
-        if(year < 0 && year > 2026)
+        if (year < 0 && year > 2026)
             Console.WriteLine("Диапазон [0 - 2026]");
 
     } while (year <= 0);
@@ -117,14 +154,25 @@ while (true)
     });
 }
 
-var allBooks = books.Find(_ => true).ToList();
-foreach (var book in allBooks)
+
+async Task GetBooksAsync()
 {
-    Console.WriteLine($"ID: {book.Id}\n" +
-        $"- НАЗВАНИЕ: {book.Title}\n" +
-        $"- АВТОР: {book.Author}\n" +
-        $"- ГОД ПУБЛИКАЦИИ: {book.PublicYear}\n" +
-        $"- ЖАНР: {book.Genre}\n" +
-        $"- РЕЙТИНГ: {book.Rating}\n" +
-        $"- ДОСТУПНОСТЬ: {book.IsAvailable}\n");
+    var allBooks = await books.Find(_ => true).ToListAsync();
+
+    if(allBooks.Count == 0)
+    {
+        Console.WriteLine("Библиотека пуста");
+        return;
+    }
+
+    foreach (var book in allBooks)
+    {
+        Console.WriteLine($"ID: {book.Id}\n" +
+            $"- НАЗВАНИЕ: {book.Title}\n" +
+            $"- АВТОР: {book.Author}\n" +
+            $"- ГОД ПУБЛИКАЦИИ: {book.PublicYear}\n" +
+            $"- ЖАНР: {book.Genre}\n" +
+            $"- РЕЙТИНГ: {book.Rating}\n" +
+            $"- ДОСТУПНОСТЬ: {book.IsAvailable}\n");
+    }
 }
